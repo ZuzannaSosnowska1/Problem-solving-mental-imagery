@@ -834,6 +834,7 @@ function sendTrialToSheet(trial) {
     participantId: participantId,
     demographics: {
       consent: demographicResponses.consent ?? "",
+      age_confirmation: demographicResponses.age_confirmation ?? false,
       age: demographicResponses.age ?? "",
       gender: demographicResponses.gender ?? "",
       gender_other: demographicResponses.gender_other ?? "",
@@ -918,6 +919,21 @@ timeline.push({
         <option value="Yes">Yes</option>
         <option value="No">No</option>
       </select>
+
+      <p style="margin-top: 20px; line-height: 1.5;">
+        <label for="age-confirmation">
+          <input
+            type="checkbox"
+            id="age-confirmation"
+            style="margin-right: 8px;"
+          >
+          <strong>
+            I confirm that I am 18 years of age or older.
+            
+          </strong>
+        </label>
+      </p>
+
       <p>
         <strong>2. What is your age?</strong>
       </p>
@@ -1018,6 +1034,8 @@ timeline.push({
 
       const consent = document.getElementById("consent").value;
       const age = document.getElementById("age").value;
+      const ageConfirmation =
+        document.getElementById("age-confirmation").checked;
       const gender = genderSelect.value;
       const education = educationSelect.value;
 
@@ -1031,6 +1049,9 @@ timeline.push({
 
       if (!consent) {
         errorMessage = "Please answer the consent question.";
+      } else if (consent === "Yes" && !ageConfirmation) {
+        errorMessage =
+          "You must confirm that you are 18 years of age or older to participate in this study.";
       } else if (consent === "Yes" && !age) {
         errorMessage = "Please select your age.";
       } else if (consent === "Yes" && !gender) {
@@ -1056,6 +1077,7 @@ timeline.push({
 
       demographicResponses = {
         consent: consent,
+        age_confirmation: consent === "Yes" ? ageConfirmation : false,
         age: age,
         gender: gender,
         gender_other: gender === "Prefer to self-describe"
