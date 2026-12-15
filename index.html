@@ -511,7 +511,7 @@ body {
 </div>
 
 
-<div id="experiment"></div>
+<div id="study"></div>
 
 <script>
 "use strict";
@@ -870,7 +870,7 @@ function sendTrialToSheet(trial) {
 }
 
 const jsPsych = initJsPsych({
-  display_element: "experiment",
+  display_element: "study",
 
   show_progress_bar: true,
   message_progress_bar: "Study progress",
@@ -904,7 +904,7 @@ timeline.push({
       <p>
         I am a Cognitive Science student at Nicolaus Copernicus
         University in Toruń, conducting a research study on
-        mental imagery and problem-solving. The experiment should take around 10 minutes.
+        mental imagery and problem-solving. The study should take around 10 minutes.
       </p>
       <p>
         Participation is voluntary and anonymous.
@@ -1197,7 +1197,7 @@ timeline.push({
 
       <p>
         You will first complete one practice round.
-        This is followed by nine actual experiment rounds.
+        This is followed by nine actual task rounds.
       </p>
 
       <p>
@@ -1412,18 +1412,18 @@ if (
               </p>
               <p>
                 After completing this practice round,
-                you will proceed to the actual experiment.
+                you will proceed to the actual task.
               </p>
             </div>
           `
           : `
             <h2 style="color:#5555aa;">
-              EXPERIMENT ROUND ${actualRoundNumber} OF ${rounds.length}
+              TASK ROUND ${actualRoundNumber} OF ${rounds.length}
             </h2>
             <div class="test-notice">
-              <h3>Experiment Round ${actualRoundNumber}</h3>
+              <h3>TASK Round ${actualRoundNumber}</h3>
               <p>
-                This is experiment round ${actualRoundNumber}
+                This is task round ${actualRoundNumber}
                 of ${rounds.length}.
               </p>
               <p>
@@ -2257,7 +2257,7 @@ timeline.push({
     <h2>Thank you!</h2>
 
     <p>
-      You have completed all parts of the experiment.
+      You have completed all parts of the study.
     </p>
 
     <p>
